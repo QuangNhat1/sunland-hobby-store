@@ -11,7 +11,10 @@ const selections = ["58119484192", "45622577940", "43134825327", "44181533276"].
 export default function Home() {
   return <>
     <section className="hero" aria-labelledby="hero-title">
-      <Image src="/media/rex-hero.webp" alt="" fill priority sizes="100vw" className="hero-art"/>
+      <picture>
+        <source media="(max-width: 690px)" srcSet="/media/rex-hero-mobile.webp"/>
+        <img src="/media/rex-hero.webp" alt="" width={1320} height={1191} fetchPriority="high" className="hero-art"/>
+      </picture>
       <div className="hero-shade"/>
       <div className="hero-content">
         <p className="eyebrow"><span className="gold-line"/> SUNLAND HOBBY STORE</p>

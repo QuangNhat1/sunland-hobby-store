@@ -6,7 +6,7 @@
 | Nền tảng | Node, Next.js, TypeScript, token nền tối và lớp dữ liệu tập trung. |
 | Trang chủ | Hero, sản phẩm nổi bật, lưới bộ sưu tập và thương hiệu, khu Rex Kaiser, danh mục. |
 | Hệ thống sản phẩm | 27 sản phẩm, 15 biến thể có tên hoặc SKU, tìm kiếm và URL bộ lọc, chi tiết và gallery. |
-| Kiểm thử | Suite Playwright và kiểm tra build, TypeScript, dependency audit. |
-| Triển khai | Cấu hình build cho Vercel và hướng dẫn SITE_URL. |
+| Kiểm thử | 9 bài Playwright, production build, TypeScript và dependency audit. Đã đo Lighthouse trang chủ cục bộ. |
+| Triển khai | Đã đẩy lên main. Cấu hình build cho Vercel và hướng dẫn SITE_URL đã có trong repo. |
 
-Còn cần ngày đăng/phát hành, ảnh CDN có đường truy cập được kiểm chứng, kiểm tra Lighthouse và xác nhận các trang Shopee từ mạng cho phép truy cập.
+Còn cần ngày đăng/phát hành, ảnh CDN có đường truy cập được kiểm chứng, đo lại Lighthouse trên hostname triển khai và xác nhận các trang Shopee từ mạng cho phép truy cập.

@@ -40,7 +40,8 @@ main { min-height: 65vh; }
 .button.outline:hover { color: var(--gold); border-color: var(--gold); }
 .button.small { min-height: 40px; padding: .45rem .8rem; }
 .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(510px, 62vw, 760px); border-bottom: 1px solid var(--line); overflow: clip; }
-.hero-art { object-fit: cover; object-position: center 27%; z-index: -3; }
+.hero > picture { position: absolute; inset: 0; z-index: -3; }
+.hero-art { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 27%; }
 .hero-shade { position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg,#0b0c0afa 2%,#0b0c0ad9 25%,#0b0c0a45 62%,transparent 82%),linear-gradient(0deg,var(--bg),transparent 24%); }
 .hero-content { width: min(55rem, 92%); margin-left: max(4%, calc((100vw - 1376px) / 2)); padding: 70px 0; animation: appear .65s ease-out both; }
 @keyframes appear { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
@@ -115,7 +116,7 @@ input, select { min-width: 0; max-width: 100%; min-height: 46px; padding: 8px 10
 @media (max-width: 690px) {
   .header { min-height: 64px; }
   .hero { align-items: flex-end; min-height: 600px; }
-  .hero-art { object-position: 63% top; height: 70% !important; }
+  .hero-art { object-position: 63% top; height: 70%; }
   .hero-shade { background: linear-gradient(0deg,var(--bg) 18%,#0b0c0af5 34%,#0b0c0a12 74%); }
   .hero-content { padding-block: 220px 36px; }
   .hero-content h1 { font-size: clamp(3.2rem, 12vw, 5.8rem); }

@@ -20,7 +20,7 @@ export function TermGrid({group}: {group: Group}) {
     const items = members(group, slug);
     if (!items.length) return null;
     return <Link className="term" key={slug} href={`/${group}/${slug}`}>
-      <div className="term-image"><ProductImage src={items.find((p) => p.images.length)?.images[0]} name="" sizes="(max-width: 600px) 50vw, 25vw"/></div>
+      <div className="term-image"><ProductImage src={items.find((p) => p.images[0]?.startsWith("/"))?.images[0] ?? items.find((p) => p.images.length)?.images[0]} name="" sizes="(max-width: 600px) 50vw, 25vw"/></div>
       <div><span>{groupTitles[group]}</span><h3>{title}</h3></div><span className="arrow" aria-hidden="true"/>
     </Link>;
   })}</div>;
