@@ -130,3 +130,16 @@ input, select { min-width: 0; max-width: 100%; min-height: 46px; padding: 8px 10
 }
 .arrow { display: inline-block; width: .6em; height: .6em; margin-inline: .25em; transform: translateY(-.13em); border-top: 1px solid; border-right: 1px solid; position: relative; }
 .arrow::after { content: ""; position: absolute; top: -1px; right: 0; width: .76em; border-top: 1px solid; transform: rotate(-45deg); transform-origin: right; }
+
+.specs, .advice { margin-top:24px; overflow-wrap:anywhere; }
+.specs h2, .advice h2 { font-size:1.65rem; margin:0 0 14px; }
+.specs dl { margin:0; }
+.specs dl div { display:grid; grid-template-columns: 42% 1fr; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); font-size:.92rem; }
+.specs dt, .advice [role=status] { color:#c2beb2; }
+.specs dd { margin:0; }
+.advice { padding:18px; border:1px solid var(--line); background:var(--surface); border-radius:12px; }
+.advice select { width:100%; min-width:0; min-height:44px; }
+.advice .draft { white-space:pre-line; user-select:all; line-height:1.6; font-size:.93rem; }
+.advice .actions { display:flex; flex-wrap:wrap; gap:10px; }
+.advice .button { cursor:pointer; min-height:44px; }
+.advice [role=status] { margin:12px 0 0; font-size:.83rem; }

@@ -1,6 +1,6 @@
 # SunLand Hobby Store
 
-Showroom và catalog mô hình của SunLand Hobby. Khách có thể duyệt theo thương hiệu, bộ sưu tập hoặc danh mục, sau đó mở trang sản phẩm Shopee để giao dịch.
+Showroom chỉ hỗ trợ tra cứu và tư vấn. Chọn phiên bản, sao chép lời nhắn rồi tự gửi qua Messenger. Website không ghi nhận đơn hàng hay lưu lời nhắn. Danh mục chính dùng dữ liệu nhập trong data/. Thư mục catalog/ là bản minh họa độc lập.
 
 ## Phát triển
 

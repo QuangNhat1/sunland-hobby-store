@@ -13,7 +13,7 @@ export async function Catalog({searchParams, search = false}: {searchParams: Pro
   const keyword = get("q").trim().slice(0, 120);
   const variantNames = [...new Set(products.flatMap((item) => item.variants.map((variant) => variant.name)).filter(Boolean))].sort((a, b) => a.localeCompare(b, "vi"));
   const filtered = products.filter((item) =>
-    normalize([item.name, item.sku, item.id, item.description, ...item.variants.flatMap((v) => [v.name, v.sku])].join(" ")).includes(normalize(keyword)) &&
+    normalize([item.name, item.inventoryKey, item.id, item.description, ...item.variants.flatMap((v) => [v.name, v.inventoryKey, v.id])].join(" ")).includes(normalize(keyword)) &&
     (["brands", "collections", "categories"] as const).every((group) => !get(group) || item[group].includes(get(group))) &&
     (!get("variant") || item.variants.some((variant) => variant.name === get("variant")))
   );
@@ -42,7 +42,7 @@ export async function Catalog({searchParams, search = false}: {searchParams: Pro
       <button className="button" type="submit">{search ? "Tìm kiếm" : "Lọc sản phẩm"}</button><Link className="text-link" href={route}>Xóa bộ lọc</Link>
     </form>
     <p className="result-count">{filtered.length} sản phẩm{keyword ? ` cho “${keyword}”` : ""}</p>
-    {filtered.length ? <ProductGrid items={filtered.slice((page - 1) * 12, page * 12)}/> : <p className="empty">Không tìm thấy sản phẩm phù hợp. Hãy thử từ khóa khác hoặc xóa bộ lọc.</p>}
+    {filtered.length ? <ProductGrid keyword={keyword} variantName={get("variant")} items={filtered.slice((page - 1) * 12, page * 12)}/> : <p className="empty">Không tìm thấy sản phẩm phù hợp. Hãy thử từ khóa khác hoặc xóa bộ lọc.</p>}
     {pageCount > 1 && <nav className="pagination" aria-label="Phân trang">
       {page > 1 && <Link href={href(page - 1)}>← Trang trước</Link>}<span>Trang {page} / {pageCount}</span>{page < pageCount && <Link href={href(page + 1)}>Trang sau →</Link>}
     </nav>}

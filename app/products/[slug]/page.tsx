@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { findProduct, products, taxonomy } from "../../../data/catalog";
+import { findProduct, products, taxonomy, messenger } from "../../../data/catalog";
 import { Breadcrumb, ProductGrid } from "../../components";
 import Gallery from "./gallery";
 import Variants from "./variants";
@@ -23,6 +23,11 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
 export default async function Detail({params}: Props) {
   const product = findProduct((await params).slug);
   if (!product) notFound();
+  // Only extract labelled lines, without interpreting dimensions or units.
+  const specs = product.description.split(/\r?\n/).flatMap(line => {
+    const match = line.replace(/^[•·\s-]+/, "").match(/^((?:Chiều |Kích thước|Chất liệu|Độ tuổi|Tỷ lệ|Số chi tiết)[^:]{0,48}):\s*(.{1,150})$/iu);
+    return match ? [{label: match[1], value: match[2]}] : [];
+  });
   const related = products.filter((p) => p.id !== product.id && p.collections.some((c) => product.collections.includes(c))).slice(0, 4);
   const schema = JSON.stringify({"@context": "https://schema.org", "@type": "Product", name: product.name,
     description: product.description, sku: product.sku || undefined,
@@ -38,8 +43,11 @@ export default async function Detail({params}: Props) {
         <div className="tags">{(["brands", "collections", "categories"] as const).flatMap((group) =>
           taxonomy[group].filter(({slug}) => product[group].includes(slug)).map(({slug, title}) =>
             <Link key={`${group}/${slug}`} href={`/${group}/${slug}`}>{title}</Link>))}</div>
-        {product.variants.length > 0 && <Variants variants={product.variants}/>}
-        <a className="button" href={product.shopee}>Xem trên Shopee <span className="arrow" aria-hidden="true"/></a>
+        {specs.length > 0 && <section className="specs"><h2>Thông số sản phẩm</h2>
+          <dl>{specs.map(({label,value},i) => <div key={i}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        </section>}
+        <Variants key={product.id} variants={product.variants} name={product.name} id={product.id}
+          sku={product.sku} messenger={messenger}/>
         {product.description && <div className="description"><h2>Mô tả sản phẩm</h2><p>{product.description}</p></div>}
       </div>
     </div>

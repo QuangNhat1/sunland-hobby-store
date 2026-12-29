@@ -2,9 +2,14 @@ import { ProductImage } from "./product-image";
 import Link from "next/link";
 import { groupTitles, members, taxonomy, type Group, type Product } from "../data/catalog";
 
-export function ProductGrid({items}: {items: Product[]}) {
+export function ProductGrid({items, keyword, variantName}: {items: Product[]; keyword?: string; variantName?: string}) {
+  function destination(p: Product) {
+    const match = p.variants.find(v => v.id === keyword || v.inventoryKey === keyword?.toUpperCase())
+      ?? p.variants.find(v => v.name && (v.name === variantName || v.name.toLowerCase() === keyword?.toLowerCase()));
+    return "/products/" + p.slug + (match ? "#variant-" + match.id : "");
+  }
   return <div className="product-grid">{items.map((p) => <article className="product" key={p.id}>
-    <Link href={`/products/${p.slug}`}>
+    <Link href={destination(p)}>
       <div className="picture"><ProductImage src={p.images[0]} name={p.name} sizes="(max-width: 600px) 50vw, (max-width: 950px) 33vw, 25vw" /></div>
       <div className="product-copy">
         <p className="eyebrow">{taxonomy.collections.find(({slug}) => p.collections.includes(slug))?.title ?? "SunLand Hobby"}</p>

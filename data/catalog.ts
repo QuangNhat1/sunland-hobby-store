@@ -1,7 +1,7 @@
 import source from "./products.json";
 import media from "./media.json";
 
-export const shop = "https://shopee.vn/sunlandhobby";
+export const messenger = "https://m.me/sunlandhobby";
 export const facebook = "https://www.facebook.com/sunlandhobby";
 export const rexSite = "https://sunlandhobby-rexkaiser.vercel.app/";
 
@@ -40,12 +40,26 @@ export function isGroup(value: string): value is Group {
   return Object.hasOwn(groupTitles, value);
 }
 const byId: Record<string, {name: string; sku: string; images: string[]}> = media;
+// Keep source SKUs intact. Local keys only fill gaps in the export.
+const stockKeys = new Set<string>();
+function stockKey(raw: string, fallback: string) {
+  const key = raw.trim().toUpperCase() || fallback;
+  if (stockKeys.has(key)) throw new Error("Duplicate SKU: " + key);
+  stockKeys.add(key);
+  return key;
+}
+
 export const products = source.map((item) => {
   const asset = byId[item.id];
   const name = asset?.name || item.name.replace(/^(?:\[[^\]]+\]|\(SẴN HÀNG\))\s*/i, "");
+  const sku = (item.sku || asset?.sku || "").trim();
+  const inventoryKey = stockKey(sku, "LOCAL-P-" + item.id);
+  const variants = item.variants.map(v => ({
+    ...v, inventoryKey: stockKey(v.sku, "LOCAL-V-" + item.id + "-" + v.id),
+  }));
   const text = `${name} ${item.name}`;
   return {
-    ...item, name, sku: item.sku || asset?.sku || "", images: asset?.images ?? [],
+    ...item, name, sku, inventoryKey, variants, images: asset?.images ?? [],
     franchise: [/miniforce/i, /transformers/i, /marvel/i, /naruto/i, /disney/i].findIndex((rule) => rule.test(text)),
     brands: taxonomy.brands.filter(({matches}) => matches.test(text)).map(({slug}) => slug),
     collections: taxonomy.collections.filter(({matches}) => matches.test(text)).map(({slug}) => slug),

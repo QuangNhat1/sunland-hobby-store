@@ -139,7 +139,7 @@ page(
   "/gioi-thieu/",
   "Giới thiệu",
   intro,
-  `<section class="detail"><img src="/assets/sunland-wordmark.png" alt="SunLand Hobby"><div><h1>SunLand Hobby</h1><p>${intro}</p><a class="btn" href="https://shopee.vn/sunlandhobby">Gian hàng Shopee ↗</a></div></section>`,
+  `<section class="detail"><img src="/assets/sunland-wordmark.png" alt="SunLand Hobby"><div><h1>SunLand Hobby</h1><p>${intro}</p><a class="btn" href="https://m.me/${shop.messenger}">Tư vấn qua Messenger ↗</a></div></section>`,
 );
 page(
   "/san-pham/",
