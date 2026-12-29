@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "optimus-prime",
+    "collection": "transformers",
+    "name": "Optimus Prime",
+    "line": "Champion Class 26",
+    "image": "b1",
+    "description": "Thủ lĩnh Autobot trong phim Bumblebee. Bộ giáp xanh đỏ với hai cửa kính trước ngực gợi lại hình dáng xe đầu kéo."
+  },
+  {
+    "slug": "iron-man-mark-43",
+    "collection": "iron-man",
+    "name": "Iron Man Mark 43",
+    "line": "Marvel • 1:9",
+    "image": "z1",
+    "description": "Bộ giáp đỏ chủ đạo với các mảng vàng ở vai và đùi, xuất hiện trong Avengers: Age of Ultron."
+  },
+  {
+    "slug": "rex-kaiser-d9-original",
+    "collection": "rex-kaiser",
+    "name": "Rex Kaiser D9",
+    "line": "Original",
+    "image": "original",
+    "description": "Phiên bản hợp thể đa sắc với các chiến binh Dinoid tạo thành giáp và vũ khí."
+  },
+  {
+    "slug": "bumblebee",
+    "collection": "transformers",
+    "name": "Bumblebee",
+    "line": "Champion Class 27",
+    "image": "b2",
+    "description": "Chiến binh Autobot với lớp giáp vàng đen và cụm đèn tròn lấy cảm hứng từ Volkswagen Beetle."
+  },
+  {
+    "slug": "iron-man-mark-6",
+    "collection": "iron-man",
+    "name": "Iron Man Mark 6",
+    "line": "Marvel • 1:9",
+    "image": "z2",
+    "description": "Dễ nhận biết qua lò phản ứng hình tam giác ở ngực và các mảng bạc trên cánh tay."
+  },
+  {
+    "slug": "rex-kaiser-d9-black-edition",
+    "collection": "rex-kaiser",
+    "name": "Rex Kaiser D9",
+    "line": "Black Edition",
+    "image": "d9-black",
+    "description": "Phiên bản hợp thể với giáp đen, viền vàng và các chi tiết cơ khí tương phản."
+  },
+  {
+    "slug": "megatron",
+    "collection": "transformers",
+    "name": "Megatron",
+    "line": "Classic Class 10",
+    "image": "b3",
+    "description": "Thủ lĩnh Decepticon trong Transformers (2007), với lớp giáp kim loại góc cạnh và đôi mắt đỏ."
+  },
+  {
+    "slug": "iron-man-mark-42",
+    "collection": "iron-man",
+    "name": "Iron Man Mark 42",
+    "line": "Marvel • 1:9",
+    "image": "z3",
+    "description": "Bộ giáp trong Iron Man 3 nổi bật với các mảng vàng champagne lớn trên ngực và chân."
+  },
+  {
+    "slug": "burning-cera",
+    "collection": "rex-kaiser",
+    "name": "Burning Cera",
+    "line": "Dinoid Warriors • Black Edition",
+    "image": "burning-cera",
+    "description": "Dạng robot của Burning Cera trong đội hình hợp thể Rex Kaiser D9 phiên bản đen."
+  },
+  {
+    "slug": "frozen-tiger",
+    "collection": "rex-kaiser",
+    "name": "Frozen Tiger",
+    "line": "Dinoid Warriors • Black Edition",
+    "image": "frozen-tiger",
+    "description": "Dạng robot của Frozen Tiger trong đội hình hợp thể Rex Kaiser D9 phiên bản đen."
+  },
+  {
+    "slug": "magma-kylo",
+    "collection": "rex-kaiser",
+    "name": "Magma Kylo",
+    "line": "Dinoid Warriors • Black Edition",
+    "image": "magma-kylo",
+    "description": "Dạng robot của Magma Kylo trong đội hình hợp thể Rex Kaiser D9 phiên bản đen."
+  },
+  {
+    "slug": "storm-ptera",
+    "collection": "rex-kaiser",
+    "name": "Storm Ptera",
+    "line": "Dinoid Warriors • Black Edition",
+    "image": "storm-ptera",
+    "description": "Dạng robot của Storm Ptera trong đội hình hợp thể Rex Kaiser D9 phiên bản đen."
+  }
+]

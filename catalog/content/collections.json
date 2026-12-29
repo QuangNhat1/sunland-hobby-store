@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "transformers",
+    "name": "Transformers",
+    "brand": "Blokees",
+    "image": "b1",
+    "color": "#c7101c",
+    "description": "Từ Optimus Prime đến Bumblebee, khám phá những chiến binh Cybertron qua từng mảnh ghép Blokees.",
+    "tile": "b2",
+    "line": "Champion Class"
+  },
+  {
+    "slug": "iron-man",
+    "name": "Iron Man",
+    "brand": "ZD Toys",
+    "image": "z2",
+    "color": "#a74d19",
+    "description": "Khám phá các thế hệ giáp của Tony Stark qua dòng mô hình Marvel tỉ lệ 1:9.",
+    "tile": "z1",
+    "line": "Marvel"
+  },
+  {
+    "slug": "rex-kaiser",
+    "name": "Rex Kaiser",
+    "brand": "MINIFORCE",
+    "image": "original",
+    "color": "#165baf",
+    "description": "Gặp gỡ các chiến binh Dinoid và khám phá sức mạnh hợp thể Rex Kaiser D9.",
+    "tile": "d9-black",
+    "line": "Dinoid Warriors"
+  }
+]

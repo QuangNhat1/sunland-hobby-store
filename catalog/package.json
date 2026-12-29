@@ -1,0 +1,12 @@
+{
+  "name": "sunland-hobby",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --check assets/site.js && node build.js && node test.js"
+  }
+}
